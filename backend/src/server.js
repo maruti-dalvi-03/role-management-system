@@ -10,6 +10,11 @@ const rateLimit = require("express-rate-limit");
 const connectDB = require("./config/db");
 const seedDatabase = require("./utils/seedDatabase");
 
+
+const authRoutes = require("./routes/authRoutes");
+const rbacTestRoutes = require("./routes/rbacTestRoutes");  // testing RBAC functionality
+
+
 const app = express();
 
 app.use(helmet());
@@ -37,6 +42,13 @@ app.use(
     legacyHeaders: false,
   })
 );
+
+// Routes
+app.use("/api/auth", authRoutes);
+
+if (process.env.NODE_ENV === "development") {
+  app.use("/api/rbac-test", rbacTestRoutes);
+}
 
 app.get("/api/health", (req, res) => {
   res.status(200).json({
