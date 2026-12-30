@@ -9,11 +9,9 @@ const rateLimit = require("express-rate-limit");
 
 const connectDB = require("./config/db");
 const seedDatabase = require("./utils/seedDatabase");
-
-
 const authRoutes = require("./routes/authRoutes");
 const rbacTestRoutes = require("./routes/rbacTestRoutes");  // testing RBAC functionality
-
+const userRoutes = require("./routes/userRoutes");
 
 const app = express();
 
@@ -45,8 +43,9 @@ app.use(
 
 // Routes
 app.use("/api/auth", authRoutes);
+app.use("/api/users", userRoutes);
 
-if (process.env.NODE_ENV === "development") {
+if (process.env.NODE_ENV === "development") { // Only enable RBAC test routes in development
   app.use("/api/rbac-test", rbacTestRoutes);
 }
 
