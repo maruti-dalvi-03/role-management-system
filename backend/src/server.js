@@ -12,9 +12,11 @@ const seedDatabase = require("./utils/seedDatabase");
 const authRoutes = require("./routes/authRoutes");
 const rbacTestRoutes = require("./routes/rbacTestRoutes");  // testing RBAC functionality
 const userRoutes = require("./routes/userRoutes");
+const roleRoutes = require("./routes/roleRoutes");
 
 const app = express();
 
+// Middleware
 app.use(helmet());
 
 app.use(
@@ -41,13 +43,16 @@ app.use(
   })
 );
 
+
 // Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
+app.use("/api/roles", roleRoutes);
 
 if (process.env.NODE_ENV === "development") { // Only enable RBAC test routes in development
   app.use("/api/rbac-test", rbacTestRoutes);
 }
+
 
 app.get("/api/health", (req, res) => {
   res.status(200).json({
