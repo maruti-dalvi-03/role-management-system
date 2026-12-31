@@ -10,11 +10,18 @@ const {
   createUser,
   updateUser,
   deleteUser,
+  getUserRoleOptions,
 } = require("../controllers/userController");
 
 router.use(protect);
 
 router.get("/", authorize("users", "view"), getUsers);
+
+router.get(
+  "/filter-options/roles",
+  authorize("users", "view"),
+  getUserRoleOptions
+);
 
 router.get("/:id", authorize("users", "view"), getUserById);
 

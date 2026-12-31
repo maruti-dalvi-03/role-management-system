@@ -352,10 +352,27 @@ const deleteUser = async (req, res, next) => {
   }
 };
 
+// return only role IDs and names, not role permissions details
+const getUserRoleOptions = async (req, res, next) => {
+  try {
+    const roles = await Role.find()
+      .select("_id name")
+      .sort({ name: 1 });
+
+    return res.status(200).json({
+      success: true,
+      data: { roles },
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 module.exports = {
   getUsers,
   getUserById,
   createUser,
   updateUser,
   deleteUser,
+  getUserRoleOptions
 };
