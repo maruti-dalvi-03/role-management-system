@@ -1,16 +1,19 @@
 
 import ReactECharts from "echarts-for-react";
+import { useTheme } from "../../context/ThemeContext";
 
 function RoleDistributionChart({ data = [] }) {
+  const { isDark } = useTheme();
+
   const option = {
     color: ["#6366F1", "#10B981", "#F59E0B", "#A855F7"],
 
     tooltip: {
       trigger: "item",
-      backgroundColor: "#FFFFFF",
-      borderColor: "#E5E7EB",
+      backgroundColor: isDark ? "#1E293B" : "#FFFFFF",
+      borderColor: isDark ? "#475569" : "#E5E7EB",
       textStyle: {
-        color: "#1F2937",
+        color: isDark ? "#F1F5F9" : "#1F2937",
       },
       formatter: "{b}: {c} users ({d}%)",
     },
@@ -20,7 +23,7 @@ function RoleDistributionChart({ data = [] }) {
       left: "center",
       itemGap: 24,
       textStyle: {
-        color: "#64748B",
+        color: isDark ? "#CBD5E1" : "#64748B",
         fontSize: 13,
       },
     },
@@ -35,13 +38,13 @@ function RoleDistributionChart({ data = [] }) {
 
         itemStyle: {
           borderRadius: 8,
-          borderColor: "#FFFFFF",
+          borderColor: isDark ? "#1E293B" : "#FFFFFF",
           borderWidth: 3,
         },
 
         label: {
           show: true,
-          color: "#475569",
+          color: isDark ? "#E2E8F0" : "#475569",
           fontSize: 12,
           fontWeight: 600,
           formatter: "{d}%",
@@ -49,7 +52,7 @@ function RoleDistributionChart({ data = [] }) {
 
         labelLine: {
           lineStyle: {
-            color: "#CBD5E1",
+            color: isDark ? "#64748B" : "#CBD5E1",
           },
         },
 
@@ -71,13 +74,13 @@ function RoleDistributionChart({ data = [] }) {
   };
 
   return (
-    <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+    <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800">
       <div className="mb-4">
-        <h2 className="text-lg font-semibold text-gray-900">
+        <h2 className="text-lg font-semibold text-gray-900 dark:text-slate-100">
           User Distribution by Role
         </h2>
 
-        <p className="mt-1 text-sm text-gray-500">
+        <p className="mt-1 text-sm text-gray-500 dark:text-slate-400">
           Overview of users across different roles.
         </p>
       </div>
@@ -93,7 +96,7 @@ function RoleDistributionChart({ data = [] }) {
           lazyUpdate
         />
       ) : (
-        <div className="flex h-80 items-center justify-center text-sm text-gray-500">
+        <div className="flex h-80 items-center justify-center text-sm text-gray-500 dark:text-slate-400">
           No role distribution data available.
         </div>
       )}

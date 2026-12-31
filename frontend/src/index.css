@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 * {
   box-sizing: border-box;
 }
@@ -8,4 +10,91 @@ body {
   margin: 0;
   font-family: Inter, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+
+/* Global dark theme */
+html.dark body {
+  background-color: #0f172a;
+  color: #e2e8f0;
+}
+
+/* Page backgrounds */
+html.dark .bg-white {
+  background-color: #1e293b;
+}
+
+html.dark .bg-gray-50 {
+  background-color: #0f172a;
+}
+
+html.dark .bg-gray-100 {
+  background-color: #334155;
+}
+
+/* Text colors */
+html.dark .text-gray-900 {
+  color: #f1f5f9;
+}
+
+html.dark .text-gray-800 {
+  color: #e2e8f0;
+}
+
+html.dark .text-gray-700 {
+  color: #cbd5e1;
+}
+
+html.dark .text-gray-600,
+html.dark .text-gray-500 {
+  color: #94a3b8;
+}
+
+/* Borders */
+html.dark .border-gray-100,
+html.dark .border-gray-200,
+html.dark .border-gray-300 {
+  border-color: #334155;
+}
+
+/* Form controls */
+html.dark input,
+html.dark textarea,
+html.dark select {
+  background-color: #0f172a;
+  color: #f1f5f9;
+  border-color: #475569;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #64748b;
+}
+
+/* Tables */
+html.dark thead {
+  background-color: #334155;
+}
+
+html.dark tbody tr {
+  border-color: #334155;
+}
+
+/* Hover states */
+html.dark .hover\:bg-gray-50:hover {
+  background-color: #334155;
+}
+
+html.dark .hover\:bg-gray-100:hover {
+  background-color: #475569;
+}
+
+/* Dividers */
+html.dark .divide-gray-100 > :not(:last-child) {
+  border-color: #334155;
+}
+
+/* Scrollbar */
+html.dark {
+  color-scheme: dark;
 }

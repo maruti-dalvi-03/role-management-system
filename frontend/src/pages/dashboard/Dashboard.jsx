@@ -79,28 +79,28 @@ function Dashboard() {
   );
 
   const colorClasses = {
-    blue: "bg-blue-50 text-blue-600",
-    green: "bg-emerald-50 text-emerald-600",
-    orange: "bg-orange-50 text-orange-600",
-    purple: "bg-purple-50 text-purple-600",
+    blue: "bg-blue-50 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400",
+    green: "bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400",
+    orange: "bg-orange-50 text-orange-600 dark:bg-orange-500/10 dark:text-orange-400",
+    purple: "bg-purple-50 text-purple-600 dark:bg-purple-500/10 dark:text-purple-400",
   };
 
   return (
     <MainLayout>
       <div className="space-y-7">
-        <PageHeader
+        <PageHeader 
           title="Dashboard"
           description={`Welcome back, ${user?.name || "User"}. Here's your overview.`}
         />
 
         {/* Error Message */}
         {error && (
-          <div className="flex items-center justify-between rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+          <div className="flex items-center justify-between rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-300">
             <span>{error}</span>
 
             <button
               onClick={fetchDashboardStats}
-              className="flex items-center gap-2 font-semibold transition hover:text-red-900"
+              className="flex items-center gap-2 font-semibold transition hover:text-red-900 dark:hover:text-red-200"
             >
               <RefreshCw size={16} />
               Retry
@@ -114,7 +114,7 @@ function Dashboard() {
             {[1, 2, 3, 4].map((item) => (
               <div
                 key={item}
-                className="h-36 animate-pulse rounded-2xl border border-gray-200 bg-white shadow-sm"
+                className="h-36 animate-pulse rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-800"
               />
             ))}
           </div>
@@ -129,10 +129,10 @@ function Dashboard() {
                   return (
                     <div
                       key={card.title}
-                      className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-md"
+                      className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-md dark:border-slate-700 dark:bg-slate-800"
                     >
                       <div className="flex items-center justify-between">
-                        <p className="text-sm font-medium text-gray-500">
+                        <p className="text-sm font-medium text-gray-500 dark:text-slate-400">
                           {card.title}
                         </p>
 
@@ -143,11 +143,11 @@ function Dashboard() {
                         </div>
                       </div>
 
-                      <p className="mt-5 text-3xl font-bold tracking-tight text-gray-900">
+                      <p className="mt-5 text-3xl font-bold tracking-tight text-gray-900 dark:text-white">
                         {card.value ?? 0}
                       </p>
 
-                      <p className="mt-1 text-xs text-gray-400">
+                      <p className="mt-1 text-xs text-gray-400 dark:text-slate-500">
                         Current overview
                       </p>
                     </div>
@@ -158,11 +158,11 @@ function Dashboard() {
 
             {/* Empty State */}
             {visibleCards.length === 0 && (
-              <div className="rounded-2xl border border-gray-200 bg-white p-8 text-center shadow-sm">
-                <p className="font-medium text-gray-700">
+              <div className="rounded-2xl border border-gray-200 bg-white p-8 text-center shadow-sm dark:border-slate-700 dark:bg-slate-800">
+                <p className="font-medium text-gray-700 dark:text-slate-200">
                   No organization statistics available.
                 </p>
-                <p className="mt-1 text-sm text-gray-500">
+                <p className="mt-1 text-sm text-gray-500 dark:text-slate-400">
                   Your dashboard information will appear here.
                 </p>
               </div>

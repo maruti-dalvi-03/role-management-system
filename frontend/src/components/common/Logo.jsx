@@ -1,3 +1,4 @@
+
 import { ShieldCheck } from "lucide-react";
 
 function Logo() {
@@ -8,10 +9,10 @@ function Logo() {
       </div>
 
       <div>
-        <h1 className="text-lg font-bold text-slate-900">
+        <h1 className="text-lg font-bold text-slate-900 dark:text-slate-100">
           AccessControl
         </h1>
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-slate-500 dark:text-slate-400">
           Management System
         </p>
       </div>
