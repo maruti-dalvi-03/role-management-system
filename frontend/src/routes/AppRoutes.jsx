@@ -6,6 +6,7 @@ import Dashboard from "../pages/dashboard/Dashboard";
 import ProtectedRoute from "./ProtectedRoute";
 
 import { useAuth } from "../features/auth/authHooks";
+import Users from "../pages/users/Users";
 
 function AppRoutes() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -52,7 +53,22 @@ function AppRoutes() {
           />
         }
       />
+
+{/* users management */}
+        <Route
+        path="/users"
+        element={
+            <ProtectedRoute module="users">
+            <Users />
+            </ProtectedRoute>
+        }
+        />
+
+
+
     </Routes>
+
+    
   );
 }
 
