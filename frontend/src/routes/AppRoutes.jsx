@@ -10,6 +10,7 @@ import Users from "../pages/users/Users";
 import Roles from "../pages/roles/Roles";
 import Reports from "../pages/reports/Reports";
 import Settings from "../pages/settings/Settings";
+import Profile from "../pages/profile/Profile";
 
 function AppRoutes() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -99,6 +100,17 @@ function AppRoutes() {
   }
 />
 
+
+
+{/* Profile */}
+<Route
+  path="/profile"
+  element={
+    <ProtectedRoute module="profile">
+      <Profile />
+    </ProtectedRoute>
+  }
+/>
     </Routes>
 
     
