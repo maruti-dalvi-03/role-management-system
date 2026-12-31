@@ -6,8 +6,8 @@ const token = localStorage.getItem("token");
 const initialState = {
   user: null,
   token,
-  isAuthenticated: Boolean(token),
-  isLoading: false,
+  isAuthenticated: false,
+  isLoading: Boolean(token),
   error: null,
 };
 
@@ -30,6 +30,8 @@ const authSlice = createSlice({
     setUser: (state, action) => {
       state.user = action.payload;
       state.isAuthenticated = true;
+      state.isLoading = false;
+      state.error = null;
     },
 
     setAuthLoading: (state, action) => {
