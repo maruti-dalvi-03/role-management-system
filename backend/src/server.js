@@ -13,6 +13,7 @@ const authRoutes = require("./routes/authRoutes");
 const rbacTestRoutes = require("./routes/rbacTestRoutes");  // testing RBAC functionality
 const userRoutes = require("./routes/userRoutes");
 const roleRoutes = require("./routes/roleRoutes");
+const dashboardRoutes = require("./routes/dashboardRoutes");
 
 const app = express();
 
@@ -48,6 +49,7 @@ app.use(
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/roles", roleRoutes);
+app.use("/api/dashboard", dashboardRoutes);
 
 if (process.env.NODE_ENV === "development") { // Only enable RBAC test routes in development
   app.use("/api/rbac-test", rbacTestRoutes);
