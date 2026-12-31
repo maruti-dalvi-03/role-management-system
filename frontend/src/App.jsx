@@ -1,12 +1,13 @@
 
+import { BrowserRouter } from "react-router-dom";
+import AppRoutes from "./routes/AppRoutes";
 
-const App = () => {
+function App() {
   return (
-    <div className="flex items-center justify-center h-screen text-3xl font-bold text-gray-800">
-      react app
-
-    </div>
-  )
+    <BrowserRouter>
+      <AppRoutes />
+    </BrowserRouter>
+  );
 }
 
-export default App
+export default App;
