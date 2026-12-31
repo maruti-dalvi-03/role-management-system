@@ -8,6 +8,8 @@ import ProtectedRoute from "./ProtectedRoute";
 import { useAuth } from "../features/auth/authHooks";
 import Users from "../pages/users/Users";
 import Roles from "../pages/roles/Roles";
+import Reports from "../pages/reports/Reports";
+import Settings from "../pages/settings/Settings";
 
 function AppRoutes() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -76,6 +78,26 @@ function AppRoutes() {
 />
 
 
+{/* Reports */}
+<Route
+  path="/reports"
+  element={
+    <ProtectedRoute module="reports">
+      <Reports />
+    </ProtectedRoute>
+  }
+/>
+
+
+{/* Settings */}
+<Route
+  path="/settings"
+  element={
+    <ProtectedRoute module="settings">
+      <Settings />
+    </ProtectedRoute>
+  }
+/>
 
     </Routes>
 
