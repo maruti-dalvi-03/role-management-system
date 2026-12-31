@@ -7,6 +7,7 @@ import ProtectedRoute from "./ProtectedRoute";
 
 import { useAuth } from "../features/auth/authHooks";
 import Users from "../pages/users/Users";
+import Roles from "../pages/roles/Roles";
 
 function AppRoutes() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -63,6 +64,16 @@ function AppRoutes() {
             </ProtectedRoute>
         }
         />
+
+{/* Role management  */}
+        <Route
+  path="/roles"
+  element={
+    <ProtectedRoute module="roles">
+      <Roles />
+    </ProtectedRoute>
+  }
+/>
 
 
 
